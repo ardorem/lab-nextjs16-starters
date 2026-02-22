@@ -1,65 +1,125 @@
-import Image from "next/image";
+import Link from "next/link"
+import {
+  Layers,
+  Palette,
+  Shield,
+  Smartphone,
+  Zap,
+  Code2,
+} from "lucide-react"
 
-export default function Home() {
+import { Button } from "@/components/ui/button"
+import {
+  Card,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card"
+import { Badge } from "@/components/ui/badge"
+import { siteConfig } from "@/lib/constants"
+
+const features = [
+  {
+    icon: Zap,
+    title: "Next.js 16",
+    description: "App Router, Server Components, 스트리밍 SSR",
+  },
+  {
+    icon: Shield,
+    title: "TypeScript",
+    description: "엄격한 타입 안전성과 자동 완성",
+  },
+  {
+    icon: Palette,
+    title: "Tailwind CSS v4",
+    description: "유틸리티 퍼스트 CSS, 다크 모드 지원",
+  },
+  {
+    icon: Layers,
+    title: "shadcn/ui",
+    description: "접근성 기반 고품질 UI 컴포넌트",
+  },
+  {
+    icon: Smartphone,
+    title: "반응형 디자인",
+    description: "모바일 퍼스트, 모든 디바이스 대응",
+  },
+  {
+    icon: Code2,
+    title: "폼 검증",
+    description: "react-hook-form + zod 스키마 검증",
+  },
+]
+
+const techStack = [
+  "Next.js 16",
+  "React 19",
+  "TypeScript",
+  "Tailwind CSS v4",
+  "shadcn/ui",
+  "Lucide Icons",
+  "next-themes",
+  "react-hook-form",
+  "Zod",
+  "Sonner",
+]
+
+export default function HomePage() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <div className="container mx-auto max-w-5xl px-4">
+      {/* 히어로 섹션 */}
+      <section className="flex flex-col items-center gap-6 py-20 text-center md:py-28">
+        <Badge variant="secondary" className="text-sm">
+          프로덕션 레디 스타터킷
+        </Badge>
+        <h1 className="text-4xl font-bold tracking-tight md:text-5xl lg:text-6xl">
+          모던 웹 개발을
+          <br />
+          <span className="text-muted-foreground">빠르게 시작하세요</span>
+        </h1>
+        <p className="max-w-2xl text-lg text-muted-foreground">
+          {siteConfig.description}. Next.js 16, TypeScript, Tailwind CSS v4,
+          shadcn/ui로 구성된 완전한 개발 환경을 제공합니다.
+        </p>
+        <div className="flex gap-3">
+          <Button asChild size="lg">
+            <Link href="/examples">시작하기</Link>
+          </Button>
+          <Button asChild variant="outline" size="lg">
+            <Link href={siteConfig.github} target="_blank" rel="noopener noreferrer">
+              GitHub
+            </Link>
+          </Button>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </section>
+
+      {/* 기능 카드 섹션 */}
+      <section className="py-12">
+        <h2 className="mb-8 text-center text-2xl font-bold">주요 기능</h2>
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {features.map((feature) => (
+            <Card key={feature.title}>
+              <CardHeader>
+                <feature.icon className="mb-2 h-8 w-8 text-muted-foreground" />
+                <CardTitle className="text-lg">{feature.title}</CardTitle>
+                <CardDescription>{feature.description}</CardDescription>
+              </CardHeader>
+            </Card>
+          ))}
         </div>
-      </main>
+      </section>
+
+      {/* 기술 스택 배지 섹션 */}
+      <section className="flex flex-col items-center gap-4 py-12">
+        <h2 className="text-2xl font-bold">기술 스택</h2>
+        <div className="flex flex-wrap justify-center gap-2">
+          {techStack.map((tech) => (
+            <Badge key={tech} variant="outline">
+              {tech}
+            </Badge>
+          ))}
+        </div>
+      </section>
     </div>
-  );
+  )
 }
