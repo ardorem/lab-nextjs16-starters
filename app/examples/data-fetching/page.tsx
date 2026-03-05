@@ -13,18 +13,11 @@ import { Skeleton } from "@/components/ui/skeleton"
 import { Separator } from "@/components/ui/separator"
 import { Card, CardContent, CardHeader } from "@/components/ui/card"
 import { DataFetchingClient } from "./data-fetching-content"
+import type { Post } from "@/lib/types"
 
 export const metadata: Metadata = {
   title: "데이터 페칭 예제",
   description: "Server Components + Native Fetch, 클라이언트 사이드 페칭 예제",
-}
-
-/* JSONPlaceholder 게시물 타입 */
-interface Post {
-  id: number
-  title: string
-  body: string
-  userId: number
 }
 
 /* 서버 컴포넌트: 실제 fetch 수행 */

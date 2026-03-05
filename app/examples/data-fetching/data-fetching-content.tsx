@@ -7,13 +7,7 @@ import { Button } from "@/components/ui/button"
 import { Skeleton } from "@/components/ui/skeleton"
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import { Badge } from "@/components/ui/badge"
-
-interface Post {
-  id: number
-  title: string
-  body: string
-  userId: number
-}
+import type { Post } from "@/lib/types"
 
 type FetchState =
   | { status: "idle" }
