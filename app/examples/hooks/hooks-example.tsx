@@ -236,7 +236,16 @@ function ToggleDemo() {
             className={`relative h-7 w-12 cursor-pointer rounded-full transition-colors duration-200 ${
               isOn ? "bg-primary" : "bg-muted"
             }`}
+            role="switch"
+            aria-checked={isOn}
+            tabIndex={0}
             onClick={toggle}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault()
+                toggle()
+              }
+            }}
           >
             <span
               className={`absolute top-0.5 h-6 w-6 rounded-full bg-white shadow-sm transition-transform duration-200 ${

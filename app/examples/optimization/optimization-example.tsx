@@ -1,6 +1,6 @@
 "use client"
 
-import { Suspense, useState } from "react"
+import { useState } from "react"
 import dynamic from "next/dynamic"
 import Image from "next/image"
 import { Loader2 } from "lucide-react"
@@ -196,15 +196,7 @@ export function OptimizationExample() {
                     차트 동적 로드
                   </Button>
                 ) : (
-                  <Suspense
-                    fallback={
-                      <div className="flex h-32 items-center justify-center">
-                        <Loader2 className="h-5 w-5 animate-spin" />
-                      </div>
-                    }
-                  >
-                    <HeavyChart />
-                  </Suspense>
+                  <HeavyChart />
                 )}
               </div>
             </CardContent>
