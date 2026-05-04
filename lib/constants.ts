@@ -14,7 +14,7 @@ export const siteConfig: SiteConfig = {
   name: "Next.js Starter",
   description: "프로덕션 레디 Next.js 모던 웹 스타터킷",
   url: "https://example.com",
-  github: "https://github.com",
+  github: "https://github.com/ardorem/lab-nextjs16-starters",
 }
 
 export const navItems: NavItem[] = [
