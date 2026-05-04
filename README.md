@@ -1,6 +1,6 @@
 # claude-nextjs-starters
 
-![Next.js](https://img.shields.io/badge/Next.js-16.1.6-black?style=flat-square&logo=next.js)
+![Next.js](https://img.shields.io/badge/Next.js-16.2.4-black?style=flat-square&logo=next.js)
 ![React](https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?style=flat-square&logo=typescript)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v4-06B6D4?style=flat-square&logo=tailwindcss)
@@ -24,7 +24,7 @@
 
 | 분류 | 기술 |
 |------|------|
-| 프레임워크 | Next.js 16.1.6 (App Router, Turbopack) |
+| 프레임워크 | Next.js 16.2.4 (App Router, Turbopack) |
 | UI 라이브러리 | React 19 |
 | 언어 | TypeScript 5 |
 | 스타일링 | Tailwind CSS v4 |
