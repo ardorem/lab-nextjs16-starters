@@ -1,8 +1,9 @@
 import Link from "next/link"
 
-import { siteConfig, navItems } from "@/lib/constants"
+import { siteConfig } from "@/lib/constants"
 import { ThemeToggle } from "@/components/theme-toggle"
 import { MobileNav } from "@/components/layout/mobile-nav"
+import { DesktopNav } from "@/components/layout/desktop-nav"
 
 export function Header() {
   return (
@@ -17,17 +18,7 @@ export function Header() {
         </div>
 
         {/* 중앙: 데스크톱 네비게이션 */}
-        <nav className="mx-6 hidden items-center gap-4 md:flex">
-          {navItems.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
-            >
-              {item.label}
-            </Link>
-          ))}
-        </nav>
+        <DesktopNav />
 
         {/* 우: 테마 토글 */}
         <div className="ml-auto">
